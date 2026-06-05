@@ -64,8 +64,8 @@ if("${CMAKE_CUDA_ARCHITECTURES}" STREQUAL "" OR "${CMAKE_CUDA_ARCHITECTURES}" ST
   set(CMAKE_CUDA_ARCHITECTURES "86" CACHE STRING "CUDA archs for ALIKED" FORCE)
 endif()
 
-if(CUDAToolkit_VERSION VERSION_LESS "12.0")
-  message(FATAL_ERROR "ALIKED requires CUDA 12.0 or higher (found: ${CUDAToolkit_VERSION})")
+if(CUDAToolkit_VERSION VERSION_LESS "11.8")
+  message(FATAL_ERROR "ALIKED requires CUDA 11.8 or higher (found: ${CUDAToolkit_VERSION})")
 endif()
 
 add_library(LightGlue_lib STATIC

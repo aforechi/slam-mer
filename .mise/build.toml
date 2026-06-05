@@ -64,7 +64,7 @@ run = [
 # --------------------------------------------------------------------------
 
 [ensure_libtorch]
-description = "Download libtorch (CUDA 12.8) if missing"
+description = "Download libtorch (CUDA 11.8, PyTorch 2.5.1) if missing. The 2.5.1+cu118 build ships Pascal (sm_61) kernels and matches the CUDA 11.8 toolkit used for ORT 1.18.1 (last ORT with cuDNN 8 support, required for Pascal)."
 hide = true
 run = [
   """
@@ -73,8 +73,8 @@ run = [
     exit 0
   fi
 
-  archive="libtorch-shared-with-deps-2.9.0+cu128.zip"
-  url="https://download.pytorch.org/libtorch/cu128/libtorch-shared-with-deps-2.9.0%2Bcu128.zip"
+  archive="libtorch-cxx11-abi-shared-with-deps-2.5.1+cu118.zip"
+  url="https://download.pytorch.org/libtorch/cu118/libtorch-cxx11-abi-shared-with-deps-2.5.1%2Bcu118.zip"
 
   cd thirdparty || exit 1
   wget -O "${archive}" "${url}"

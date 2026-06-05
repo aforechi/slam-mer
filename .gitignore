@@ -34,3 +34,6 @@ uv.lock
 .codex
 .claude
 .agents/
+
+# cuDNN archive (downloaded for Pascal/CUDA 11.8 install — not source)
+cudnn-linux-x86_64-*.tar.xz

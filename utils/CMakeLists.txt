@@ -16,8 +16,8 @@ message(STATUS "slam-mer: CUDASIFT_INCLUDE_DIRS=${CUDASIFT_INCLUDE_DIRS}")
 # ---------------------------------------------------------------------------
 # Build ALIKED from utils/aliked when enabled
 if(WITH_ALIKED)
-  # Keep the same CUDA host compiler setting used previously for ALIKED.
-  set(CMAKE_CUDA_HOST_COMPILER /usr/bin/gcc-9)
+  # CUDA 11.8 host compiler must be gcc <= 11 (g++-14 is unsupported).
+  set(CMAKE_CUDA_HOST_COMPILER /usr/bin/g++-11)
   set(LIBTORCH_DIR "${CMAKE_SOURCE_DIR}/thirdparty/libtorch")
   list(PREPEND CMAKE_PREFIX_PATH "${LIBTORCH_DIR}")
   find_package(Torch REQUIRED)

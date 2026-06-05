@@ -17,6 +17,24 @@ project(slam-mer
     LANGUAGES CXX)
 
 # ---------------------------------------------------------------------------
+# CUDA host compiler (CUDA 11.8 nvcc requires gcc <= 11; project CXX is g++-14).
+# Must be set BEFORE any add_subdirectory() that enables CUDA (cudaSift, faiss, ...).
+if(NOT CMAKE_CUDA_HOST_COMPILER)
+  if(DEFINED ENV{CMAKE_CUDA_HOST_COMPILER})
+    set(CMAKE_CUDA_HOST_COMPILER "$ENV{CMAKE_CUDA_HOST_COMPILER}" CACHE FILEPATH "CUDA host compiler")
+  elseif(DEFINED ENV{CUDAHOSTCXX})
+    set(CMAKE_CUDA_HOST_COMPILER "$ENV{CUDAHOSTCXX}" CACHE FILEPATH "CUDA host compiler")
+  elseif(EXISTS /usr/bin/g++-11)
+    set(CMAKE_CUDA_HOST_COMPILER /usr/bin/g++-11 CACHE FILEPATH "CUDA host compiler")
+  endif()
+endif()
+if(CMAKE_CUDA_HOST_COMPILER)
+  message(STATUS "slam-mer: CMAKE_CUDA_HOST_COMPILER=${CMAKE_CUDA_HOST_COMPILER}")
+  # Legacy FindCUDA (used by cudaSift via cuda_add_library) reads CUDA_HOST_COMPILER.
+  set(CUDA_HOST_COMPILER "${CMAKE_CUDA_HOST_COMPILER}" CACHE FILEPATH "CUDA host compiler (legacy)")
+endif()
+
+# ---------------------------------------------------------------------------
 # Add the cmake directory to the path
 # and include the modules
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
@@ -37,7 +55,7 @@ set(CMAKE_INSTALL_RPATH
   "${CMAKE_SOURCE_DIR}/thirdparty/faiss/build/install/lib"
   "${CMAKE_SOURCE_DIR}/thirdparty/gtsam/build/install/lib"
   "${CMAKE_SOURCE_DIR}/thirdparty/rerun_cpp_sdk/build/install/lib"
-  "${CMAKE_SOURCE_DIR}/thirdparty/onnxruntime-linux-x64-gpu-1.22.0/lib"
+  "${CMAKE_SOURCE_DIR}/thirdparty/onnxruntime-linux-x64-gpu-1.18.1/lib"
 )
 
 if(WITH_ALIKED)
